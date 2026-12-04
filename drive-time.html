@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시승 예약 · 일시 | PORSCHE KOREA</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="app ">
+
+<header class="header"><a class="header__btn" href="drive-center.html" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><h1 class="header__title">시승 예약</h1><a class="header__btn" href="my.html" aria-label="내 구성"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg></a></header>
+<main>
+  <ol class="steps"><li class="is-done">1 센터</li><li class="is-on">2 일시</li><li class="">3 확인</li></ol>
+  <h2 class="t-h2 q-title">방문 날짜와 시간을 골라 주세요</h2>
+  <div class="dates"><button class="date is-on" type="button"><small>토</small><strong>12.6</strong></button><button class="date" type="button"><small>일</small><strong>12.7</strong></button><button class="date" type="button"><small>월</small><strong>12.8</strong></button><button class="date" type="button"><small>화</small><strong>12.9</strong></button></div>
+  <p class="t-caption-strong" style="padding:24px var(--gutter) 10px">시간</p>
+  <div class="times"><button class="time" type="button">10:00</button><button class="time" type="button">11:00</button><button class="time" type="button">13:00</button><button class="time is-closed" type="button" disabled aria-disabled="true">14:00 마감</button><button class="time" type="button">15:00</button><button class="time" type="button">16:00</button></div>
+</main>
+<button class="to-top" type="button" aria-label="맨 위로">↑</button>
+<div class="sticky-cta"><p class="pick-text" id="pickText">시간을 선택해 주세요</p><a class="btn btn--dark is-disabled" id="nextBtn" href="drive-confirm.html" aria-disabled="true">다음</a></div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모델 | PORSCHE KOREA</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="app ">
+
+<header class="header"><a class="header__btn" href="index.html" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><h1 class="header__title">모델</h1><a class="header__btn" href="my.html" aria-label="내 구성"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg></a></header>
+<main>
+  <div class="filters" role="group" aria-label="파워트레인 필터"><button class="chip is-on" type="button" data-filter="all" aria-pressed="true">전체</button><button class="chip" type="button" data-filter="전기" aria-pressed="false">전기</button><button class="chip" type="button" data-filter="하이브리드" aria-pressed="false">하이브리드</button><button class="chip" type="button" data-filter="가솔린" aria-pressed="false">가솔린</button></div>
+  <p class="result-count" id="resultCount" aria-live="polite">4개 모델</p>
+  <div class="budget"><div class="budget__row"><span class="t-caption">월 납입 예산</span><span class="t-caption-strong">~ 300만 원</span></div><div class="budget__bar"><span></span><i></i></div></div>
+  <a class="model-row" href="model-911.html" data-type="가솔린"><div class="card"><img src="911.jpg" alt="911"><div class="info"><h3 class="t-title">911</h3><p class="t-price">911 Carrera GTS ₩247,300,000부터</p><p class="t-caption">가솔린 · 즉시 출고 2대</p></div></div></a><a class="model-row" href="model-macan.html" data-type="전기"><div class="card"><img src="macan.jpg" alt="Macan Electric"><div class="info"><h3 class="t-title">Macan Electric</h3><p class="t-price">Macan 4 ₩132,900,000부터</p><p class="t-caption">전기 · 즉시 출고 3대</p></div></div></a><div class="model-row" data-type="전기"><div class="card"><img src="taycan.jpg" alt="Taycan"><div class="info"><h3 class="t-title">Taycan</h3><p class="t-caption">전기</p><p class="t-caption-strong">상세 페이지 준비 중 · 상담으로 문의</p></div></div></div><div class="model-row" data-type="하이브리드 가솔린"><div class="card"><img src="cayenne.jpg" alt="Cayenne"><div class="info"><h3 class="t-title">Cayenne</h3><p class="t-caption">하이브리드 · 가솔린</p><p class="t-caption-strong">상세 페이지 준비 중 · 상담으로 문의</p></div></div></div>
+</main>
+<button class="to-top" type="button" aria-label="맨 위로">↑</button>
+
+</div>
+<nav class="tabbar" aria-label="주요 메뉴"><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z" fill="none" stroke-width="1.8" stroke-linejoin="round"/></svg><span>홈</span></a><a href="models.html" class="is-active" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 15.5v-2.2c0-.7.4-1.3 1-1.6l2.6-1.2 2-3A2 2 0 0 1 10.8 6.6h3.6c.7 0 1.3.3 1.7.9l2 3 1.9.8c.7.3 1.1 1 1.1 1.7v2.5" fill="none" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="16.5" r="2" fill="none" stroke-width="1.8"/><circle cx="16.5" cy="16.5" r="2" fill="none" stroke-width="1.8"/></svg><span>모델</span></a><a href="stock.html"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z" fill="none" stroke-width="1.8" stroke-linejoin="round"/></svg><span>즉시 출고</span></a><a href="drive-center.html"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke-width="1.8"/><circle cx="12" cy="12" r="2.2" fill="none" stroke-width="1.8"/><path d="M4 11h5.8M14.2 11H20M12 14.2V20" stroke-width="1.8"/></svg><span>시승</span></a><a href="my.html"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg><span>내 구성</span></a></nav>
+</body>
+</html>

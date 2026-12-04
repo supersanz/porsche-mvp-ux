@@ -1,0 +1,312 @@
+/* =========================================================
+   PORSCHE KOREA · Mobile Web MVP — 정적 웹페이지 (HTML/CSS)
+   디자인시스템 'Porsche MVP' 토큰을 CSS 변수로 옮김
+   ========================================================= */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+:root {
+  /* Color — Porsche MVP/Color */
+  --porsche-black: #0E0E12;
+  --porsche-red: #D5001C;
+  --red-pressed: #B30017;
+  --graphite: #5B5B66;
+  --silver: #C9C9D0;
+  --success: #1D6B3A;
+  --success-bg: #E7F4EC;
+  --text-primary: #0E0E12;
+  --text-secondary: #5B5B66;
+  --text-disabled: #9A9AA4;
+  --white: #FFFFFF;
+  --surface: #F4F4F6;
+  --line: #E6E6EB;
+  --dim: rgba(0, 0, 0, .45);
+
+  /* Layout */
+  --gutter: 20px;
+  --header-h: 56px;
+  --tabbar-h: 72px;
+  --radius-card: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--text-primary);
+  background: var(--white);
+  word-break: keep-all;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+ul, ol { list-style: none; } /* [수정 4] ol 기본 번호(1. 2. 3.) 제거 — 단계 숫자 중복 해결 */
+
+/* ---------- Typography — Porsche MVP/Typography ---------- */
+.t-display  { font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.t-h1       { font-size: 22px; font-weight: 700; line-height: 1.3; }
+.t-h2       { font-size: 20px; font-weight: 700; line-height: 1.35; }
+.t-title    { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.t-body-l   { font-size: 16px; font-weight: 400; line-height: 1.5; }
+.t-body-m   { font-size: 14px; font-weight: 400; line-height: 1.5; }
+.t-body-s   { font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--text-secondary); }
+.t-price    { font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--porsche-red); }
+.t-caption  { font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--text-secondary); }
+.t-caption-strong { font-size: 12px; font-weight: 600; line-height: 1.4; }
+.wordmark   { font-size: 15px; font-weight: 700; letter-spacing: .24em; }
+
+/* ---------- App shell ---------- */
+body { background: #E9E9EC; }            /* 데스크톱에서 앱 바깥 배경 */
+.app {
+  position: relative;
+  max-width: 480px;                          /* [수정 3] 모바일 시안 폭으로 제한 */
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--white);
+  box-shadow: 0 0 40px rgba(0,0,0,.08);
+}
+.app main { padding-bottom: calc(var(--tabbar-h) + 88px); } /* [수정 2] 고정 탭바 · 플로팅 버튼 높이만큼 아래 여백 */
+.app main.done { padding-bottom: 0; }
+
+/* Header */
+.header {
+  position: sticky; top: 0; z-index: 20;
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 8px;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.header--overlay { position: absolute; left: 0; right: 0; background: transparent; border-bottom: 0; color: var(--white); }
+.header__btn { width: 40px; height: 40px; display: grid; place-items: center; }
+.header__title { font-size: 16px; font-weight: 700; }
+
+/* Tab bar */
+.tabbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); /* [수정 3] 앱 폭 가운데 고정 */
+  width: 100%; max-width: 480px; z-index: 30;
+  height: var(--tabbar-h);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+.tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; color: var(--text-secondary); }
+.tabbar a svg { stroke: var(--silver); }
+.tabbar a.is-active { color: var(--porsche-red); font-weight: 700; }
+.tabbar a.is-active svg { stroke: var(--porsche-red); }
+
+/* ---------- Components ---------- */
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  height: 52px; padding: 0 24px; border-radius: 26px;
+  font-size: 16px; font-weight: 700;
+}
+.btn--primary { background: var(--porsche-red); color: var(--white); }
+.btn--primary:active { background: var(--red-pressed); }
+.btn--dark { background: var(--porsche-black); color: var(--white); }
+.btn--line { height: 44px; border: 1px solid var(--porsche-black); background: var(--white); }
+.btn--white { height: 44px; background: var(--white); color: var(--porsche-black); font-size: 14px; display: inline-flex; }
+
+.chip { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 17px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.chip.is-on { background: var(--porsche-black); border-color: var(--porsche-black); color: var(--white); }
+
+.badge { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+.badge--success { background: var(--success-bg); color: var(--success); }
+.badge--white { background: var(--white); color: var(--porsche-black); }
+
+.card { background: var(--surface); border-radius: var(--radius-card); overflow: hidden; }
+
+.section { padding: 24px var(--gutter); }
+.section__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+
+/* ---------- Home ---------- */
+.hero { position: relative; height: 460px; color: var(--white); }
+.hero img { width: 100%; height: 460px; object-fit: cover; object-position: 62% center; } /* [수정 1] 비율 유지하며 채우기 */
+.hero__copy { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 24px; }
+.hero__new { font-size: 11px; font-weight: 700; color: #FF4D5E; letter-spacing: .08em; }
+.hero__meta { margin: 6px 0 16px; font-size: 14px; color: rgba(255,255,255,.8); }
+
+.model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.model-card .thumb { position: relative; }
+.model-card .thumb img { height: 110px; width: 100%; object-fit: cover; }
+.model-card .thumb .badge { position: absolute; top: 10px; left: 10px; }
+.model-card .info { padding: 12px; }
+.model-card .info .t-price { margin-top: 18px; }
+
+.quick { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--surface); border-radius: 12px; margin-bottom: 12px; }
+
+.fab {
+  position: fixed; right: max(16px, calc(50% - 240px + 16px)); bottom: calc(var(--tabbar-h) + 16px); z-index: 25; /* [수정 3] 앱 오른쪽 기준 */
+  height: 44px; padding: 0 20px; border-radius: 22px;
+  background: var(--porsche-red); color: var(--white); font-size: 14px; font-weight: 700;
+  display: flex; align-items: center;
+}
+
+/* ---------- Model list ---------- */
+.filters { display: flex; gap: 8px; padding: 16px var(--gutter) 8px; overflow-x: auto; }
+.budget { padding: 8px var(--gutter) 8px; }
+.budget__row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.budget__bar { position: relative; height: 4px; border-radius: 2px; background: var(--line); }
+.budget__bar span { position: absolute; left: 0; top: 0; bottom: 0; width: 66%; border-radius: 2px; background: var(--porsche-red); }
+.budget__bar i { position: absolute; left: 66%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--white); border: 2px solid var(--porsche-red); }
+.model-row { display: flex; gap: 12px; padding: 0 var(--gutter); margin-top: 12px; }
+.model-row .card { display: flex; width: 100%; }
+.model-row img { width: 140px; height: 122px; object-fit: cover; }
+.model-row .info { padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------- Detail ---------- */
+.showroom { background: #F1F1F3; }
+.showroom img { width: 100%; height: 330px; object-fit: cover; }
+.detail { padding: 16px var(--gutter) 0; }
+.detail .t-price { font-size: 16px; margin-top: 4px; }
+.detail__stock { display: flex; align-items: center; gap: 10px; margin: 14px 0 20px; }
+.swatches { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--white); box-shadow: 0 0 0 1px var(--line); }
+.swatch.is-on { box-shadow: 0 0 0 2px var(--porsche-black); }
+.save { margin-left: auto; height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 22px; display: flex; align-items: center; font-size: 13px; font-weight: 600; }
+.cta-bottom { padding: 24px var(--gutter); display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- Stock ---------- */
+.segment { display: grid; grid-template-columns: 1fr 1fr; margin: 16px var(--gutter); padding: 4px; background: #F0F0F3; border-radius: 20px; }
+.segment a { height: 32px; display: grid; place-items: center; font-size: 13px; color: var(--text-secondary); border-radius: 16px; }
+.segment a.is-on { background: var(--white); color: var(--porsche-black); font-weight: 600; }
+.stock-list { padding: 0 var(--gutter); display: grid; gap: 12px; }
+.stock-card { border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.stock-card .thumb { position: relative; }
+.stock-card .thumb img { width: 100%; height: 96px; object-fit: cover; }
+.stock-card .thumb .badge { position: absolute; top: 10px; left: 10px; }
+.stock-card .info { padding: 10px 14px 12px; }
+
+/* ---------- Test drive ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px var(--gutter) 0; }
+.steps li { font-size: 12px; font-weight: 600; color: var(--text-disabled); }
+.steps li::before { content: ""; display: block; height: 4px; border-radius: 2px; background: var(--line); margin-bottom: 6px; }
+.steps li.is-done, .steps li.is-on { color: var(--porsche-black); }
+.steps li.is-done::before, .steps li.is-on::before { background: var(--porsche-red); }
+.q-title { padding: 18px var(--gutter) 14px; }
+.option-list { padding: 0 var(--gutter); display: grid; gap: 12px; }
+.option { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+.option.is-on { border-color: var(--porsche-black); }
+.radio { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--silver); }
+.option.is-on .radio { border: 0; background: var(--porsche-red); }
+.dates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 var(--gutter); }
+.date { height: 64px; border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.date small { font-size: 12px; color: var(--text-secondary); }
+.date strong { font-size: 16px; }
+.date.is-on { background: var(--porsche-black); border-color: var(--porsche-black); color: var(--white); }
+.date.is-on small { color: rgba(255,255,255,.7); }
+.times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 var(--gutter); }
+.time { height: 46px; border: 1px solid var(--line); border-radius: 10px; display: grid; place-items: center; font-size: 14px; }
+.time.is-on { background: var(--porsche-red); border-color: var(--porsche-red); color: var(--white); font-weight: 700; }
+.time.is-closed { background: var(--surface); border-color: var(--surface); color: var(--text-disabled); }
+.summary { margin: 0 var(--gutter); padding: 6px 18px; background: var(--surface); border-radius: var(--radius-card); }
+.summary div { display: flex; padding: 12px 0; font-size: 14px; }
+.summary dt { width: 70px; color: var(--text-secondary); }
+.summary dd { font-weight: 600; }
+.checks { padding: 18px var(--gutter); display: grid; gap: 14px; }
+.check { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.check i { width: 22px; height: 22px; border-radius: 6px; background: var(--porsche-red); display: grid; place-items: center; color: var(--white); font-style: normal; font-size: 13px; }
+.sticky-cta { position: fixed; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; bottom: 0; padding: 12px var(--gutter) 24px; background: var(--white); } /* [수정 3] */
+
+/* ---------- Done ---------- */
+.done { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--gutter); gap: 10px; }
+.done__icon { width: 72px; height: 72px; border-radius: 50%; background: var(--success-bg); color: var(--success); display: grid; place-items: center; font-size: 30px; margin-bottom: 14px; }
+
+/* ---------- My ---------- */
+.res-card { margin: 0 var(--gutter); padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-card); }
+.res-card .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.res-card .actions a { height: 34px; border: 1px solid var(--silver); border-radius: 17px; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+.saved { margin: 0 var(--gutter); display: flex; gap: 12px; padding: 12px; background: var(--surface); border-radius: var(--radius-card); }
+.saved img { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; }
+.label { padding: 22px var(--gutter) 10px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+
+/* ---------- Menu ---------- */
+.menu-list { padding: 8px var(--gutter); }
+.menu-list a { display: flex; justify-content: space-between; align-items: center; height: 56px; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 600; }
+.menu-list a span { color: var(--text-disabled); font-weight: 400; }
+.help { margin: 40px var(--gutter); padding: 20px; background: var(--surface); border-radius: var(--radius-card); }
+.help .btn--dark { display: inline-flex; height: 36px; padding: 0 18px; margin-top: 12px; font-size: 13px; }
+
+/* =========================================================
+   JavaScript 인터랙션용 스타일
+   ========================================================= */
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* [인터랙션 1] 홈 대표 모델 슬라이드 */
+.hero { overflow: hidden; touch-action: pan-y; }
+.hero__track { position: relative; height: 460px; }
+.hero__track .hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.hero__track .hero__slide.is-on { opacity: 1; }
+.hero::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.55)); pointer-events: none; }
+.hero__copy { z-index: 2; bottom: 44px; }
+.hero__dots { position: absolute; z-index: 2; left: var(--gutter); bottom: 18px; display: flex; gap: 6px; }
+.hero__dot { width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.5); transition: width .3s; }
+.hero__dot.is-on { width: 24px; background: var(--white); }
+
+/* [인터랙션 2] 색상 선택 */
+.swatch { cursor: pointer; transition: box-shadow .2s; }
+.swatch:focus-visible { outline: 2px solid var(--porsche-red); outline-offset: 3px; }
+.save.is-saved { border-color: var(--porsche-red); color: var(--porsche-red); }
+
+/* [인터랙션 3] 상담 모달(바텀시트) */
+.fab { border: 0; cursor: pointer; }
+.sheet { position: fixed; inset: 0; z-index: 50; }
+.sheet__dim { position: absolute; inset: 0; background: var(--dim); opacity: 0; transition: opacity .25s; }
+.sheet__panel { position: absolute; left: 50%; bottom: 0; width: 100%; max-width: 480px; padding: 20px var(--gutter) 32px; background: var(--white); border-radius: 20px 20px 0 0; display: grid; gap: 12px; transform: translate(-50%, 100%); transition: transform .3s ease; }
+.sheet.is-open .sheet__dim { opacity: 1; }
+.sheet.is-open .sheet__panel { transform: translate(-50%, 0); }
+.sheet__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.sheet__close { width: 40px; height: 40px; font-size: 18px; }
+
+/* [인터랙션 4] 시승 시간 선택 */
+.date, .time { width: 100%; cursor: pointer; }
+.time.is-closed { cursor: not-allowed; }
+.pick-text { margin-bottom: 10px; font-size: 13px; font-weight: 600; text-align: center; }
+.btn.is-disabled { background: var(--line); color: var(--text-disabled); pointer-events: none; }
+
+/* [인터랙션 5] 스크롤 — 헤더 그림자 · 맨 위로 버튼 */
+.header.is-scrolled { box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.header--overlay.is-scrolled { position: fixed; left: 50%; right: auto; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--white); color: var(--porsche-black); }
+.to-top { position: fixed; z-index: 24; left: max(16px, calc(50% - 240px + 16px)); bottom: calc(var(--tabbar-h) + 16px); width: 44px; height: 44px; border-radius: 50%; background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,.15); font-size: 18px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.to-top.is-show { opacity: 1; transform: none; pointer-events: auto; }
+
+/* =========================================================
+   사용성 테스트 개선 (화면 구현 평가)
+   ========================================================= */
+/* [개선 5] 밝은 슬라이드에서도 헤더 글자가 보이도록 상단 그림자 */
+.hero::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 150px; background: linear-gradient(rgba(0,0,0,.75), transparent); pointer-events: none; }
+.header--overlay { z-index: 20; }
+
+/* [개선 4] 홈 플로팅 버튼 — 대표 이미지를 지난 뒤에만 표시 */
+.fab { transition: opacity .25s, transform .25s; }
+.fab.is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
+/* [개선 2] 필터 · 탭 */
+.segment button { height: 40px; display: grid; place-items: center; font-size: 13px; color: var(--text-secondary); border-radius: 18px; }
+.segment button.is-on { background: var(--white); color: var(--porsche-black); font-weight: 600; }
+.chip { height: 40px; border-radius: 20px; cursor: pointer; background: var(--white); }
+.result-count { padding: 4px var(--gutter) 0; font-size: 12px; color: var(--text-secondary); }
+.model-row[hidden] { display: none; }
+.empty { margin: 8px var(--gutter); padding: 28px 20px; border-radius: var(--radius-card); background: var(--surface); text-align: center; display: grid; gap: 8px; justify-items: center; }
+.empty[hidden] { display: none; }
+.empty .btn--dark { height: 44px; margin-top: 8px; font-size: 14px; }
+[role="tabpanel"][hidden] { display: none; }
+
+/* [개선 3] 저장 토글 · 알림 */
+.save { cursor: pointer; background: var(--white); }
+.save[aria-pressed="true"] { border-color: var(--porsche-red); color: var(--porsche-red); }
+.toast { position: fixed; z-index: 40; left: 50%; bottom: calc(var(--tabbar-h) + 16px); transform: translateX(-50%); width: calc(100% - 40px); max-width: 440px; padding: 14px 16px; border-radius: 12px; background: var(--porsche-black); color: var(--white); font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+.toast[hidden] { display: none; }
+.toast a { color: #FF8A98; font-weight: 700; text-decoration: underline; }
+
+/* [개선 6] 터치 영역 44px 이상 · 글자 대비 */
+.header__btn { width: 44px; height: 44px; }
+.swatch { width: 44px; height: 44px; }
+/* 점 자체는 작게 보이되, 누르는 영역은 버튼 전체(가로 28~40px × 세로 44px)로 — 영역끼리 겹치지 않게 */
+.hero__dots { gap: 0; bottom: 0; }
+.hero__dot { width: 28px; height: 44px; border-radius: 0; background: none; display: grid; place-items: center; transition: none; }
+.hero__dot::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.5); transition: width .3s; }
+.hero__dot.is-on { width: 40px; background: none; }
+.hero__dot.is-on::before { width: 24px; background: var(--white); }
+.steps li { color: #6B6B75; }
+.res-card .actions a { height: 44px; border-radius: 22px; }
+.help .btn--dark { height: 44px; }
+.section__head .t-caption { display: inline-flex; align-items: center; min-height: 44px; }

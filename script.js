@@ -350,6 +350,9 @@ function initReservation() {
     resModel.textContent = res.model + ' 시승';
     document.getElementById('resInfo').textContent = res.when + ' · ' + res.center;
     document.getElementById('resColor').textContent = res.color + ' · 선택한 구성 첨부됨';
+    // 사후관리: 길안내를 예약한 센터의 지도 검색으로 연결
+    const map = document.getElementById('resMap');
+    if (map) map.href = 'https://map.naver.com/p/search/' + encodeURIComponent(res.center);
   }
 }
 
@@ -406,8 +409,7 @@ function initModelFilter() {
   const count = document.getElementById('resultCount');
   if (chips.length === 0) return;
 
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
+  function applyFilter(chip) {
       const filter = chip.dataset.filter;
       chips.forEach(function (c) {
         c.classList.toggle('is-on', c === chip);
@@ -420,8 +422,16 @@ function initModelFilter() {
         if (match) shown++;
       });
       count.textContent = (filter === 'all' ? '' : filter + ' ') + shown + '개 모델';
-    });
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () { applyFilter(chip); });
   });
+
+  // 사후관리: 전체 메뉴 'E-Performance'(models.html?type=전기)로 들어오면 전기 필터 적용
+  const type = new URLSearchParams(location.search).get('type');
+  const start = type && document.querySelector('.chip[data-filter="' + type + '"]');
+  if (start) applyFilter(start);
 }
 
 /* [개선 2] 세그먼트 탭(즉시 출고 · 내 구성) — 누르면 해당 내용으로 전환 */

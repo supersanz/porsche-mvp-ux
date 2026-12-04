@@ -18,10 +18,19 @@
     <a href="drive-center.html">시승 예약 <span>›</span></a>
     <a href="model-911.html">나만의 포르쉐 만들기 <span>›</span></a>
     <a href="drive-center.html">포르쉐 센터 <span>›</span></a>
-    <a href="models.html">E-Performance <span>›</span></a>
+    <a href="models.html?type=전기">E-Performance <span>›</span></a>
   </nav>
-  <aside class="help"><p class="t-title">궁금한 점이 있나요?</p><p class="t-caption">채팅 · 전화 · 센터 방문 상담</p><a class="btn btn--dark" href="drive-center.html">상담 연결</a></aside>
+  <aside class="help"><p class="t-title">궁금한 점이 있나요?</p><p class="t-caption">채팅 · 전화 · 센터 방문 상담</p><button class="btn btn--dark" type="button" id="consultOpen" aria-haspopup="dialog" aria-controls="consultSheet">상담 연결</button></aside>
 </main>
+<div class="sheet" id="consultSheet" role="dialog" aria-modal="true" aria-labelledby="consultTitle" hidden>
+  <div class="sheet__dim" data-close></div>
+  <div class="sheet__panel">
+    <div class="sheet__head"><h2 class="t-h2" id="consultTitle">무엇을 도와드릴까요?</h2><button class="sheet__close" type="button" data-close aria-label="닫기">✕</button></div>
+    <a class="option" href="drive-center.html"><div><p class="t-title" style="font-size:15px">시승 예약</p><p class="t-caption">센터와 시간을 골라 바로 예약</p></div><span>→</span></a>
+    <a class="option" href="tel:15881911"><div><p class="t-title" style="font-size:15px">전화 상담</p><p class="t-caption">1588-1911 · 평일 09:00–18:00</p></div><span>→</span></a>
+    <a class="option" href="stock.html"><div><p class="t-title" style="font-size:15px">즉시 출고 차량 문의</p><p class="t-caption">바로 받을 수 있는 차량 보기</p></div><span>→</span></a>
+  </div>
+</div>
 <button class="to-top" type="button" aria-label="맨 위로">↑</button>
 
 </div>
